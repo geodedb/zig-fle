@@ -21,30 +21,30 @@ include:
   # Security scanning
   - component: gitlab.devnw.com/platform/ci-catalog/security-gitleaks@v1.58.0
     inputs:
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
 
   # Code quality
   - component: gitlab.devnw.com/platform/ci-catalog/zig-format@v1.58.0
     inputs:
       zig_version: "0.16.0"
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
 
   # SBOM
   - component: gitlab.devnw.com/platform/ci-catalog/sbom-generate@v1.58.0
     inputs:
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
   - component: gitlab.devnw.com/platform/ci-catalog/sbom-scan@v1.58.0
     inputs:
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
 
   # Release
   - component: gitlab.devnw.com/platform/ci-catalog/release-semantic@v1.58.0
     inputs:
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
       release_auth: job_token
   - component: gitlab.devnw.com/platform/ci-catalog/zig-version-tag-check@v1.58.0
     inputs:
-      tags: ["company", "linux", "x86"]
+      tags: ["company", "linux", amd64]
 
 variables:
   ZIG_VERSION: "0.16.0"
@@ -209,7 +209,7 @@ fips-deps:
   image: debian:bookworm-slim
   # Pin to x86: fips-deps hands a compiled OpenSSL to test-fips as an
   # artifact, so both jobs must run on the same CPU architecture.
-  tags: [company, linux, x86]
+  tags: [company, linux, amd64]
   before_script:
     # wget + sudo + gnupg: required by scripts/install-openssl-fips.sh (copy
     # of devnw/zig/fips' script; it fetches/verifies OpenSSL via wget + gpg and
@@ -234,7 +234,7 @@ fips-deps:
 
 test-fips:
   stage: test
-  tags: [company, linux, x86]
+  tags: [company, linux, amd64]
   image: debian:bookworm-slim
   before_script:
     - *install-zig
@@ -280,7 +280,7 @@ fuzz:
 hook-env-regression:
   stage: lint
   image: python:3.15-slim-bookworm
-  tags: [company, linux, x86]
+  tags: [company, linux, amd64]
   before_script:
     - apt-get update -qq && apt-get install -y --no-install-recommends git
   script:
@@ -289,7 +289,7 @@ hook-env-regression:
 test-source-package:
   stage: test
   image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-  tags: [company, linux, x86]
+  tags: [company, linux, amd64]
   before_script:
     - *install-zig
     - apt-get install -y --no-install-recommends git
