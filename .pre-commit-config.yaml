@@ -68,7 +68,7 @@ repos:
   # Python linting (for test scripts and tools)
   # =============================================================================
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
+  rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
   hooks:
   - id: ruff
     args: [--fix, --exit-non-zero-on-fix]
@@ -90,7 +90,7 @@ repos:
   # YAML formatting
   # =============================================================================
 - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-  rev: 4380fbb73a154b5f5624794c1c78d9719ccc860f  # frozen: v2.16.0
+  rev: 1148088ed042353f712bbad97d844d3ccf5b73d9  # frozen: v2.17.0
   hooks:
   - id: pretty-format-yaml
     args: [--autofix, --indent, '2']
@@ -100,7 +100,7 @@ repos:
   # Commit message validation (Conventional Commits)
   # =============================================================================
 - repo: https://github.com/commitizen-tools/commitizen
-  rev: fb3d172721d67324b2b85cce07abe9caa3cea492  # frozen: v4.20.1
+  rev: 6f4a16cf29cd6b5b77ec0d83df5e4339a38595a1  # frozen: v4.21.3
   hooks:
   - id: commitizen
     stages: [commit-msg]
